@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { fetchCar } from "../services/api";
+import { fetchCar, } from "../services/api";
 import { HAJTAS, VALTO, ft, datum } from "../services/utils";
 import "../index.css";
 import "../css/VehicleDetails.css";

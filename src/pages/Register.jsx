@@ -66,6 +66,7 @@ export default function Register() {
           username: form.username.trim(),
           email: form.email,
           password: form.password,
+          passwordAgain: form.passwordAgain,
         }),
       });
 

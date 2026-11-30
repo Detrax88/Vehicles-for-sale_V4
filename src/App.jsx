@@ -12,6 +12,7 @@ import RegisterButton from "./components/RegisterButton";
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
 import { useAuth } from './contexts/AuthContext.jsx'
+import CarDetail from './pages/CarDetail.jsx'
 
 
 
@@ -72,6 +73,7 @@ export default function App() {
           <Route path="/favorites" element={<Favorites />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/cars/:id" element={<CarDetail />} />
           
         </Routes>
       </main>

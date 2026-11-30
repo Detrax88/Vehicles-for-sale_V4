@@ -5,6 +5,7 @@ import { VehicleDetails } from "../components/VehicleDetails";
 import "../index.css";
 import "../css/Home.css";
 import FavoriteButton from "../components/FavoriteButton";
+import { Link } from "react-router-dom";
 
 
 
@@ -48,8 +49,9 @@ function CarCard({ car, onOpen }) {
         <div><dt>Hajtás</dt><dd>{HAJTAS[car.drive_method] ?? car.drive_method}</dd></div>
         <div><dt>Szín</dt><dd>{car.colour}</dd></div>
         <div><dt>Forgalomba helyezés</dt><dd>{datum(car.registration_date)}</dd></div>
+        <Link to={`/cars/${car.id}`}>Részletek</Link>
       </dl>
-      <button type="button" className="primary" onClick={() => onOpen(car.id)}>
+    <button type="button" className="primary" onClick={() => onOpen(car.id)}>
         Részletek
       </button>     
 
