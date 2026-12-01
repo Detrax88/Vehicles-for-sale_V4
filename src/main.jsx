@@ -12,13 +12,13 @@ import useTheme from './contexts/useTheme.js';
 ReactDOM.createRoot(document.getElementById('root')).render(
   <StrictMode>
     <useTheme>
-      <VehicleProvider>
         <BrowserRouter>
         <AuthProvider>
+      <VehicleProvider>
           <App />
+      </VehicleProvider>
           </AuthProvider>
         </BrowserRouter>
-      </VehicleProvider>
     </useTheme>
   </StrictMode>,
 )

@@ -1,48 +1,76 @@
-import {createContext, useState, useContext, useEffect} from 'react';
+import { createContext, useState, useContext, useEffect } from "react";
+import { useAuth } from "../contexts/AuthContext";
 
-const VehicleContext = createContext()
+const VehicleContext = createContext();
 
-export const useVehicleContext = () => 
-    useContext(VehicleContext);
+export const useVehicleContext = () => useContext(VehicleContext);
 
-export const VehicleProvider = ({children}) => {
-    const [favorites, setFavorites] = useState(() => {
-        try {
-        const storedFavorites = localStorage.getItem('favorites');
-        if (storedFavorites) {
-                const parsedFavorites = JSON.parse(storedFavorites);
-                return Array.isArray(parsedFavorites) ? parsedFavorites : [];
-        }
-        } catch {
-            return [];
-        }
-        return [];
-    });
+const storageKey = (username) => `favorites-${username}`;
 
-    useEffect(() => {
-        localStorage.setItem('favorites', JSON.stringify(favorites));
-    }, [favorites]);
-
-    const addtoFavorites = (vehicle) => {
-        setFavorites(prev =>
-            prev.some(favorite => favorite.id === vehicle.id)
-                ? prev
-                : [...prev, vehicle]
-        );
-    };
-
-    const removeFromFavorites = (vehicleId) => {
-        setFavorites(prev => prev.filter(vehicle => vehicle.id !== vehicleId));
-    };
-
-    const isFavorite = (vehicleId) => {
-        return favorites.some(vehicle => vehicle.id === vehicleId);
+function readFavorites(username) {
+  try {
+    const stored = localStorage.getItem(storageKey(username));
+    if (stored) {
+      const parsed = JSON.parse(stored);
+      return Array.isArray(parsed) ? parsed : [];
     }
-    const value = {
-        favorites,
-        addtoFavorites,
-        removeFromFavorites,
-        isFavorite
+  } catch {
+    // hibás vagy elérhetetlen tárolás
+  }
+  return [];
+}
+
+export const VehicleProvider = ({ children }) => {
+  const { isLoggedIn, username } = useAuth();
+  const [favorites, setFavorites] = useState([]);
+  const [loadedFor, setLoadedFor] = useState(null);
+
+  // Be- és kijelentkezéskor a megfelelő felhasználó kedvencei töltődnek be
+  useEffect(() => {
+    if (isLoggedIn && username) {
+      setFavorites(readFavorites(username));
+      setLoadedFor(username);
+    } else {
+      setFavorites([]);
+      setLoadedFor(null);
     }
-    return <VehicleContext.Provider value={value}>{children}</VehicleContext.Provider>
+  }, [isLoggedIn, username]);
+
+  // Mentés csak akkor, ha már a jelenlegi felhasználó adatai vannak betöltve
+  useEffect(() => {
+    if (!isLoggedIn || !username || loadedFor !== username) return;
+    try {
+      localStorage.setItem(storageKey(username), JSON.stringify(favorites));
+    } catch {
+      // a tárolás nem elérhető
+    }
+  }, [favorites, isLoggedIn, username, loadedFor]);
+
+  const addtoFavorites = (vehicle) => {
+    if (!isLoggedIn) return;
+    setFavorites((prev) =>
+      prev.some((favorite) => favorite.id === vehicle.id)
+        ? prev
+        : [...prev, vehicle]
+    );
+  };
+
+  const removeFromFavorites = (vehicleId) => {
+    setFavorites((prev) => prev.filter((vehicle) => vehicle.id !== vehicleId));
+  };
+
+  const isFavorite = (vehicleId) => {
+    return isLoggedIn && favorites.some((vehicle) => vehicle.id === vehicleId);
+  };
+
+  const value = {
+    favorites,
+    addtoFavorites,
+    removeFromFavorites,
+    isFavorite,
+  };
+
+  return (
+    <VehicleContext.Provider value={value}>{children}</VehicleContext.Provider>
+  );
 };

@@ -71,13 +71,25 @@ export default function CarDetail() {
       )}
 
       <ul>
+        <li>Gyártó: {car.gyarto}</li>
+        <li>Rendszám: {car.template_plate}</li>
         <li>Motor: {car.eng_volume}</li>
         <li>Teljesítmény: {car.le} LE</li>
         <li>Szín: {car.colour}</li>
         <li>Forgalomba helyezés: {car.registration_date}</li>
-        <li>Ár: {car.price_eur} EUR</li>
         <li>Alvázszám: {car.vin_code}</li>
-        <li>Rendszám: {car.template_plate}</li>
+        <li>Váltó: {car.gearbox}</li>
+        <li>Hajtás: {car.drive_method}</li>
+        <li>Felszereltség: {car.extras?.map((x) => x.extra).join(", ") || "nincs"}</li>
+        <li>Forgalomba helyezés:{" "}
+        {car.registration_date
+        ? new Date(car.registration_date).toLocaleDateString("hu-HU")
+         : "nincs megadva"}</li>
+        <li>Futásteljesítmény:{" "}
+        {car.mileages_km != null
+        ? `${Number(car.mileages_km).toLocaleString("hu-HU")} km`
+        : "nincs megadva"}  </li>
+        <li>Ár: {car.price_eur} EUR</li>        
         <li>Feltöltő: {car.owner ?? "ismeretlen"}</li>
       </ul>
 

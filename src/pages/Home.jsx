@@ -49,11 +49,11 @@ function CarCard({ car, onOpen }) {
         <div><dt>Hajtás</dt><dd>{HAJTAS[car.drive_method] ?? car.drive_method}</dd></div>
         <div><dt>Szín</dt><dd>{car.colour}</dd></div>
         <div><dt>Forgalomba helyezés</dt><dd>{datum(car.registration_date)}</dd></div>
+        <div className="card-details">
         <Link to={`/cars/${car.id}`}>Részletek</Link>
+        </div>
       </dl>
-    <button type="button" className="primary" onClick={() => onOpen(car.id)}>
-        Részletek
-      </button>     
+        
 
    
     </article>

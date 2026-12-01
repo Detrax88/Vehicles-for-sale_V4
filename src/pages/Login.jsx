@@ -130,7 +130,7 @@ export default function Login() {
         {serverError && <p className="error-text">{serverError}</p>}
 
         <p className="form-footer">
-          Még nincs fiókod? <Link to="/register">Regisztrálj</Link>
+          Még nincs fiókod? <Link to="/register">Regisztrálj itt!</Link>
         </p>
       </form>
     </div>
