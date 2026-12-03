@@ -59,6 +59,10 @@ export const VehicleProvider = ({ children }) => {
     setFavorites((prev) => prev.filter((vehicle) => vehicle.id !== vehicleId));
   };
 
+  const clearFavorites = () => {
+  setFavorites([]);
+};
+
   const isFavorite = (vehicleId) => {
     return isLoggedIn && favorites.some((vehicle) => vehicle.id === vehicleId);
   };
@@ -67,6 +71,7 @@ export const VehicleProvider = ({ children }) => {
     favorites,
     addtoFavorites,
     removeFromFavorites,
+    clearFavorites,
     isFavorite,
   };
 

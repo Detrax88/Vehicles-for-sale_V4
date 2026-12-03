@@ -42,7 +42,7 @@ export default function App() {
         {isLoggedIn ? (
           <> 
           <span>
-        Bejelentkezve: <strong>{username}</strong>
+        Bejelentkezve: <strong>{username ?? "felhasználó"}</strong>
       </span>
       <button type="button" className="login-button" onClick={handleLogout}>
         Kijelentkezés

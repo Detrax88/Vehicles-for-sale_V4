@@ -4,8 +4,16 @@ import VehicleDetails from '../components/VehicleDetails';
 import '../css/Favorites.css';
 
 function Favorites() {
-    const { favorites } = useVehicleContext();
+    const { favorites, clearFavorites } = useVehicleContext();
     const [selectedId, setSelectedId] = useState(null);
+
+    const handleClearAll = () => {
+  if (!window.confirm("Biztosan eltávolítod az összes kedvencet?")) return;
+  clearFavorites();
+  setSelectedId(null);
+};
+
+
 
     if (favorites.length === 0) {
         return (
@@ -17,7 +25,13 @@ function Favorites() {
 
     return (
         <div className="favorites">
+            <div className="favorites-header"></div>   
             <h2>Favorite Vehicles</h2>
+            <button type="button" className="clear-favorites" onClick={handleClearAll}>
+      Összes eltávolítása
+    </button>
+  
+
 
             <div className="vehicle-list">
                 {favorites.map((vehicle) => (

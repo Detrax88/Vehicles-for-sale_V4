@@ -19,23 +19,36 @@ function parseJwt(token) {
 
 export function AuthProvider({ children }) {
   const [token, setToken] = useState(() => localStorage.getItem("token"));
+  const [savedName, setSavedName] = useState(() =>
+    localStorage.getItem("username")
+  );
 
   // authFetch jelzi, ha a refresh token is lejárt
   useEffect(() => {
-    const onForcedLogout = () => setToken(null);
+    const onForcedLogout = () => {
+      localStorage.removeItem("username");
+      setSavedName(null);
+      setToken(null);
+    };
     window.addEventListener("auth:logout", onForcedLogout);
     return () => window.removeEventListener("auth:logout", onForcedLogout);
   }, []);
 
-  const login = (access, refresh) => {
+  const login = (access, refresh, name) => {
     localStorage.setItem("token", access);
     if (refresh) localStorage.setItem("refresh", refresh);
+    if (name) {
+      localStorage.setItem("username", name);
+      setSavedName(name);
+    }
     setToken(access);
   };
 
   const logout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("refresh");
+    localStorage.removeItem("username");
+    setSavedName(null);
     setToken(null);
   };
 
@@ -43,12 +56,13 @@ export function AuthProvider({ children }) {
 
   const isStaff = user?.is_staff === true;
   const isSuperuser = user?.is_superuser === true;
-  const username = user?.username ?? null;
+  // Elsődlegesen a tokenből, tartalékként a belépéskor mentett névből
+  const username = user?.username ?? (token ? savedName : null);
 
   // Ugyanazt a szabályt követi, mint a backend view_des_id nézete:
   // staff vagy az autó tulajdonosa (az owner a SerDes-ben felhasználónév).
   const canManageCar = (car) => {
-    if (!user || !car) return false;
+    if (!token || !car) return false;
     return isStaff || (!!username && car.owner === username);
   };
 
